@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement to Docket
+title: "feat: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Docket is a single-owner app (no accounts, no billing). Suggestions that fit that shape are the most useful.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is awkward or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change, and how would you use it?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Job search
+        - Outreach
+        - API or Worker
+        - CLI
+        - Email / sending
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered, if any.
+    validations:
+      required: false

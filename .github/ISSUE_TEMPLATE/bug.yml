@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in Docket is broken, misleading, or out of date
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Do not paste API keys, database URLs, webhook secrets, or the contents of `.dev.vars`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Job search
+        - Outreach
+        - API or Worker
+        - CLI
+        - Email / sending
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Local (`npm run dev`) or production, Node.js version, and browser if this is a UI bug.
+    validations:
+      required: false

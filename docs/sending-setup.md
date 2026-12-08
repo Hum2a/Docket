@@ -28,23 +28,23 @@ Reply-To: `humza@humza-butt.space`
 
 `OUTREACH_FROM` must be a **separate domain**, not `humza-butt.space` and not a subdomain of it (`isPrimarySendingDomain` blocks those). Warm that domain for ~2 weeks at 5–10/day before turning auto-send on.
 
-## Replies → Hotmail + Docket
+## Replies → personal inbox + Docket
 
 1. Check existing MX first: `dig MX humza-butt.space` (or `Resolve-DnsName humza-butt.space -Type MX`).
 2. If something already receives mail there, **stop** — do not overwrite MX.
-3. If MX is free (or already Cloudflare Email Routing), add a verified destination for `Humzab1711@hotmail.com`.
-4. Deploy `mail-router/` from the jobtracker directory and route `humza@humza-butt.space` → that Worker:
+3. If MX is free (or already Cloudflare Email Routing), add a verified destination for the personal inbox you will set as `FORWARD_TO`. Do not commit that address.
+4. From this repo, deploy `mail-router/` and route `humza@humza-butt.space` to that Worker:
 
    ```
    npx wrangler deploy --config mail-router/wrangler.toml
    ```
-5. Secrets (from `jobtracker/mail-router`):
+5. Secrets (run from `mail-router/` so they land on `docket-mail-router`):
 
    ```
    wrangler secret put FORWARD_TO
    wrangler secret put RESEND_INBOUND_SECRET
    ```
 
-   `FORWARD_TO` must be the verified Hotmail address. `RESEND_INBOUND_SECRET` must match Docket.
+   `FORWARD_TO` is the verified personal inbox. `RESEND_INBOUND_SECRET` must match the Docket Worker.
 
 Forwarding runs first. Docket logging is best-effort and must never block the forward.
